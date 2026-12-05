@@ -9,6 +9,7 @@ import {
   IconReport,
   IconSearch,
   IconTag,
+  IconUsers,
 } from './Icons.jsx';
 
 const navItems = [
@@ -18,6 +19,7 @@ const navItems = [
   { key: 'buildings', label: 'Buildings', Icon: IconBuilding },
   { key: 'categories', label: 'Categories', Icon: IconFolder },
   { key: 'classrooms', label: 'Classrooms', Icon: IconClassroom },
+  { key: 'users', label: 'Users', Icon: IconUsers },
   { key: 'reports', label: 'Reports', Icon: IconReport },
 ];
 

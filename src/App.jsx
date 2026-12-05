@@ -1,8 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import AdminLayout from './components/AdminLayout.jsx';
 import AssetsPage from './components/AssetsPage.jsx';
 import DashboardPage from './components/DashboardPage.jsx';
 import LandingPage from './components/LandingPage.jsx';
+import RegisterPage from './components/RegisterPage.jsx';
+import UsersPage from './components/UsersPage.jsx';
 import {
   BuildingsPage,
   BrandsPage,
@@ -19,7 +21,14 @@ import {
   initialClassrooms,
   initialReporters,
   initialReports,
+  initialUsers,
+  ROLES,
 } from './data/mockData.js';
+import {
+  USERS_STORAGE_KEY,
+  loadStoredUsers,
+  saveStoredUsers,
+} from './utils/registrationStorage.js';
 
 export default function App() {
   const [view, setView] = useState('landing'); // 'landing' | 'admin'
@@ -33,6 +42,25 @@ export default function App() {
   const [classrooms, setClassrooms] = useState(initialClassrooms);
   const [reports, setReports] = useState(initialReports);
   const [assetGroups, setAssetGroups] = useState(initialAssetGroups);
+  const [users, setUsers] = useState(() => loadStoredUsers(initialUsers));
+
+  useEffect(() => {
+    saveStoredUsers(users);
+  }, [users]);
+
+  useEffect(() => {
+    function handleStorage(e) {
+      if (e.key === USERS_STORAGE_KEY) {
+        setUsers(loadStoredUsers(initialUsers));
+      }
+    }
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
+
+  if (window.location.pathname.replace(/\/+$/, '') === '/register') {
+    return <RegisterPage />;
+  }
 
   function enterDashboard() {
     setView('admin');
@@ -136,6 +164,23 @@ export default function App() {
           }
           setClassrooms={setClassrooms}
           buildings={buildings}
+        />
+      ) : null}
+
+      {activePage === 'users' ? (
+        <UsersPage
+          users={
+            globalQuery
+              ? users.filter((u) =>
+                  [u.fullName, u.email, u.username, u.employeeId, u.department, ROLES[u.role] ?? u.role]
+                    .join(' ')
+                    .toLowerCase()
+                    .includes(globalQuery),
+                )
+              : users
+          }
+          allUsers={users}
+          setUsers={setUsers}
         />
       ) : null}
 
