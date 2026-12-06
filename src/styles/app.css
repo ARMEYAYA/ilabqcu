@@ -2520,3 +2520,495 @@ textarea {
     max-width: 88%;
   }
 }
+
+/* Remote support preview */
+.remote-support-page {
+  gap: 20px;
+}
+
+.remote-error {
+  padding: 10px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 0.875rem;
+}
+
+.remote-alert-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.remote-alert-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.remote-alert-icon-success {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.remote-alert-content h3 {
+  margin: 0 0 6px;
+  color: var(--admin-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.remote-alert-content p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 0.875rem;
+}
+
+.remote-success-message {
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #065f46;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.remote-list-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.remote-list-card .table-toolbar {
+  justify-content: flex-end;
+}
+
+.remote-search-input {
+  width: 240px;
+}
+
+.remote-search-input .search-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.remote-device-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.remote-list-card .data-table td small {
+  display: block;
+  margin-top: 3px;
+  color: var(--admin-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.remote-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--admin-border);
+  color: var(--admin-muted);
+  font-size: 0.82rem;
+}
+
+.remote-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.remote-page-size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.remote-page-size .form-control {
+  width: 68px;
+  padding: 6px 8px;
+}
+
+.remote-page-indicator {
+  min-width: 80px;
+  color: #374151;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.remote-row-selected {
+  background: #eff6ff;
+}
+
+.remote-row-selected:hover {
+  background: #dbeafe !important;
+}
+
+.remote-clickable-row {
+  cursor: pointer;
+}
+
+.remote-clickable-row:hover {
+  background: #f3f7ff;
+}
+
+.remote-clickable-row:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.45);
+  outline-offset: -3px;
+}
+
+.remote-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.remote-access-toggle {
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.remote-employee-panel,
+.remote-history-panel,
+.remote-approval-panel {
+  padding: 20px;
+}
+
+.remote-detail-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.remote-detail-heading h2 {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.remote-eyebrow {
+  color: var(--admin-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.remote-status {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.remote-status-success {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.remote-status-warning {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.remote-status-danger {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.remote-status-muted {
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.remote-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.remote-detail-grid > div {
+  min-width: 0;
+}
+
+.remote-detail-grid dt {
+  margin-bottom: 4px;
+  color: var(--admin-muted);
+  font-size: 0.76rem;
+}
+
+.remote-detail-grid dd {
+  margin: 0;
+  color: var(--admin-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.remote-preview-note {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.remote-request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.remote-request-form .table-heading,
+.remote-recent-requests .table-heading {
+  margin: 0;
+}
+
+.remote-field-hint {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.remote-request-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.remote-request-card {
+  padding: 14px;
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.remote-request-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.remote-request-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.remote-request-heading strong {
+  color: var(--admin-text);
+  font-size: 0.9rem;
+}
+
+.remote-request-heading span:not(.remote-status) {
+  color: var(--admin-muted);
+  font-size: 0.78rem;
+}
+
+.remote-request-card > p {
+  margin: 12px 0;
+  color: #374151;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.remote-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  color: var(--admin-muted);
+  font-size: 0.76rem;
+}
+
+.remote-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.remote-decision {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.remote-decision .form-field {
+  gap: 5px;
+}
+
+.remote-recent-requests {
+  padding-top: 14px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.remote-empty {
+  padding: 24px 12px;
+  color: var(--admin-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.remote-employee-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.remote-employee-panel > .remote-preview-note {
+  margin-top: -6px;
+}
+
+.remote-consent-section,
+.remote-permission-window,
+.remote-session-empty {
+  padding-top: 16px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.remote-consent-section > p,
+.remote-permission-window > p,
+.remote-session-empty > p,
+.remote-approval-panel > p {
+  color: #4b5563;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.remote-window-form {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(190px, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.remote-window-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.remote-count {
+  flex: 0 0 auto;
+  color: var(--admin-muted);
+  font-size: 0.82rem;
+}
+
+.remote-scope-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.remote-history-panel > .table-heading,
+.remote-approval-panel > .table-heading {
+  margin: 0;
+}
+
+.remote-history-panel > .remote-field-hint {
+  margin-top: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.remote-support-page button:focus-visible,
+.remote-support-page input:focus-visible,
+.remote-support-page select:focus-visible,
+.remote-support-page textarea:focus-visible,
+.remote-support-page summary:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .remote-search-input {
+    width: 100%;
+  }
+
+  .remote-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .remote-window-form {
+    grid-template-columns: 1fr;
+  }
+
+  .remote-request-heading {
+    flex-direction: column;
+  }
+
+  .remote-window-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .remote-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 12px;
+  }
+
+  .remote-pagination-controls {
+    flex-wrap: wrap;
+  }
+}

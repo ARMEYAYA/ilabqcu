@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import AdminLayout from './components/AdminLayout.jsx';
+import UsersPage from './components/UsersPage.jsx';
+import MessagesPage from './components/MessagesPage.jsx';
+import RemoteSupportPage from './components/RemoteSupportPage.jsx';
+import RegisterPage from './components/RegisterPage.jsx';
 import AssetsPage from './components/AssetsPage.jsx';
 import DashboardPage from './components/DashboardPage.jsx';
 import LandingPage from './components/LandingPage.jsx';
@@ -57,10 +61,6 @@ export default function App() {
     return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
-  if (window.location.pathname.replace(/\/+$/, '') === '/register') {
-    return <RegisterPage />;
-  }
-
   function enterDashboard() {
     setView('admin');
     setActivePage('dashboard');
@@ -77,6 +77,10 @@ export default function App() {
         .includes(globalQuery),
     );
   }, [assets, globalQuery]);
+
+  if (window.location.pathname.replace(/\/+$/, '') === '/register') {
+    return <RegisterPage />;
+  }
 
   if (view === 'landing') {
     return <LandingPage onEnterDashboard={enterDashboard} />;
