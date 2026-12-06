@@ -12,6 +12,156 @@ import {
   IconX,
 } from './Icons.jsx';
 
+const networkLabs = {
+  bautista: {
+    name: 'Bautista',
+    room: 'Lab 201',
+    tables: [
+      { name: 'Table A', count: 10 },
+      { name: 'Table B', count: 10 },
+      { name: 'Table C', count: 10 },
+      { name: 'Table D', count: 10 },
+    ],
+    statuses: { 'Table A:3': 'critical', 'Table D:2': 'critical', 'Table B:8': 'warning', 'Table C:10': 'offline' },
+    alerts: [
+      { table: 'Table A', pc: 3, message: 'unreachable', status: 'critical', time: '8m' },
+      { table: 'Table D', pc: 2, message: 'link down', status: 'critical', time: '14m' },
+      { table: 'Table B', pc: 8, message: 'latency 240 ms', status: 'warning', time: '21m' },
+    ],
+  },
+  korphil: {
+    name: 'Korphil',
+    room: 'Lab 3B',
+    tables: Array.from({ length: 8 }, (_, index) => ({ name: `Table ${index + 1}`, count: 4 })),
+    statuses: { 'Table 2:3': 'critical', 'Table 6:1': 'warning', 'Table 8:4': 'offline' },
+    alerts: [
+      { table: 'Table 2', pc: 3, message: 'link down', status: 'critical', time: '10:39' },
+      { table: 'Table 6', pc: 1, message: 'high latency', status: 'warning', time: '10:21' },
+      { table: 'Table 8', pc: 4, message: 'powered off', status: 'offline', time: '09:58' },
+    ],
+  },
+};
+
+const statusLabels = { online: 'Online', warning: 'Warning', critical: 'Critical', offline: 'Offline' };
+
+export function NetworkDiagramPage() {
+  const [activeLab, setActiveLab] = useState('bautista');
+  const [selectedPc, setSelectedPc] = useState(null);
+  const lab = networkLabs[activeLab];
+  const pcCount = lab.tables.reduce((total, table) => total + table.count, 0);
+  const statusCounts = lab.tables.reduce((counts, table) => {
+    for (let pc = 1; pc <= table.count; pc += 1) {
+      const status = lab.statuses[`${table.name}:${pc}`] ?? 'online';
+      counts[status] += 1;
+    }
+    return counts;
+  }, { online: 0, warning: 0, critical: 0, offline: 0 });
+
+  function selectPc(table, pc) {
+    const tableNumber = Number(table.replace('Table ', '')) || table.charCodeAt(table.length - 1) - 64;
+    setSelectedPc({ table, pc, tableNumber, status: lab.statuses[`${table}:${pc}`] ?? 'online' });
+  }
+
+  function chooseLab(key) {
+    setActiveLab(key);
+    setSelectedPc(null);
+  }
+
+  return (
+    <div className="page-stack network-diagram-page">
+      <div className="network-toolbar">
+        <div className="network-lab-tabs" role="tablist" aria-label="Network lab">
+          {Object.entries(networkLabs).map(([key, item]) => (
+            <button key={key} type="button" role="tab" aria-selected={activeLab === key}
+              className={`network-tab ${activeLab === key ? 'active' : ''}`} onClick={() => chooseLab(key)}>
+              {item.name}
+            </button>
+          ))}
+        </div>
+        <div className="network-room-label">{lab.name} · {lab.room}</div>
+      </div>
+
+      <div className="network-dashboard">
+        <section className="network-floor" aria-label={`${lab.name} network layout`}>
+          <div className="floor-edge floor-front">FRONT · Whiteboard</div>
+          <div className="instructor-desk">Instructor desk</div>
+          <div className={`network-table-grid ${activeLab}`}>
+            {lab.tables.map((table) => (
+              <div className="network-table" key={table.name}>
+                <span className="network-table-name">{table.name}</span>
+                <div className="network-pcs">
+                  {Array.from({ length: table.count }, (_, index) => {
+                    const pc = index + 1;
+                    const status = lab.statuses[`${table.name}:${pc}`] ?? 'online';
+                    return (
+                      <button key={pc} type="button" className={`network-pc ${status}`}
+                        aria-label={`${table.name} PC ${pc}, ${statusLabels[status]}`}
+                        aria-pressed={selectedPc?.table === table.name && selectedPc?.pc === pc}
+                        onClick={() => selectPc(table.name, pc)}>
+                        <span className="pc-monitor"><i /></span>
+                        <span className="pc-number">{pc}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="network-printer"><span className="printer-icon" />Printer</div>
+          {activeLab === 'korphil' && <div className="network-aisle">AISLE</div>}
+          <div className="floor-edge floor-back">BACK</div>
+          <div className="network-door">Door</div>
+          <div className="network-legend">
+            {Object.entries(statusLabels).map(([status, label]) => (
+              <span key={status}><i className={`status-dot ${status}`} />{label}</span>
+            ))}
+          </div>
+        </section>
+
+        <aside className="network-sidebar">
+          <section className="network-summary card">
+            <span className="network-eyebrow">{lab.room}</span>
+            <div className="network-total">{pcCount}<span>PCs · 1 printer</span></div>
+            <div className="network-status-grid">
+              {Object.entries(statusLabels).map(([status, label]) => (
+                <div className={`network-status-card ${status}`} key={status}>
+                  <strong>{statusCounts[status]}</strong><span>{label}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {selectedPc && (
+            <section className="network-selected card" aria-live="polite">
+              <div className="network-selected-heading">
+                <strong>{selectedPc.table} · PC {selectedPc.pc}</strong>
+                <button type="button" className="network-clear-selection" onClick={() => setSelectedPc(null)} aria-label="Close computer details">×</button>
+              </div>
+              <span className={`network-selected-status ${selectedPc.status}`}>
+                <i className={`status-dot ${selectedPc.status}`} />{statusLabels[selectedPc.status]}
+              </span>
+              <span className="network-ip">192.168.{activeLab === 'bautista' ? '20' : '30'}.{selectedPc.pc + selectedPc.tableNumber * 10}</span>
+              <span className="network-selected-hint">Click another computer to view its status.</span>
+            </section>
+          )}
+
+          <section className="network-alerts card">
+            <h2>Recent alerts <span>{lab.alerts.length}</span></h2>
+            {lab.alerts.map((alert) => (
+              <button type="button" className="network-alert" key={`${alert.table}-${alert.pc}`}
+                onClick={() => selectPc(alert.table, alert.pc)}>
+                <i className={`status-dot ${alert.status}`} />
+                <span className="network-alert-copy"><strong>{alert.table} · PC {alert.pc}</strong> {alert.message}</span>
+                <time>{alert.time}</time>
+              </button>
+            ))}
+          </section>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
 export function BrandsPage({ brands, setBrands, assets }) {
   const [modalMode, setModalMode] = useState(null);
   const [active, setActive] = useState(null);

@@ -21,6 +21,7 @@ const navItems = [
   { key: 'classrooms', label: 'Classrooms', Icon: IconClassroom },
   { key: 'reports', label: 'Reports', Icon: IconReport },
   { key: 'remote-support', label: 'Remote Support', Icon: IconMonitor },
+  { key: 'network-diagram', label: 'Network Diagram', Icon: IconFolder },
 ];
 
 export default function AdminLayout({

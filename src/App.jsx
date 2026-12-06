@@ -9,6 +9,7 @@ import {
   BrandsPage,
   CategoriesPage,
   ClassroomsPage,
+  NetworkDiagramPage,
   ReportsPage,
 } from './components/ResourcesPages.jsx';
 import {
@@ -74,6 +75,8 @@ export default function App() {
           classrooms={classrooms}
         />
       ) : null}
+
+      {activePage === 'network-diagram' ? <NetworkDiagramPage /> : null}
 
       {activePage === 'assets' ? (
         <AssetsPage
