@@ -6,6 +6,7 @@ import {
   IconFolder,
   IconHome,
   IconMenu,
+  IconMonitor,
   IconReport,
   IconSearch,
   IconTag,
@@ -19,6 +20,7 @@ const navItems = [
   { key: 'categories', label: 'Categories', Icon: IconFolder },
   { key: 'classrooms', label: 'Classrooms', Icon: IconClassroom },
   { key: 'reports', label: 'Reports', Icon: IconReport },
+  { key: 'remote-support', label: 'Remote Support', Icon: IconMonitor },
 ];
 
 export default function AdminLayout({
