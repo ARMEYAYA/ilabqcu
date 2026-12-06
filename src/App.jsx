@@ -3,6 +3,7 @@ import AdminLayout from './components/AdminLayout.jsx';
 import AssetsPage from './components/AssetsPage.jsx';
 import DashboardPage from './components/DashboardPage.jsx';
 import LandingPage from './components/LandingPage.jsx';
+import RemoteSupportPage from './components/RemoteSupportPage.jsx';
 import {
   BuildingsPage,
   BrandsPage,
@@ -153,6 +154,8 @@ export default function App() {
           reporters={initialReporters}
         />
       ) : null}
+
+      {activePage === 'remote-support' ? <RemoteSupportPage /> : null}
     </AdminLayout>
   );
 }
