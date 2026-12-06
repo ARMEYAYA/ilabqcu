@@ -3,6 +3,7 @@ import AdminLayout from './components/AdminLayout.jsx';
 import AssetsPage from './components/AssetsPage.jsx';
 import DashboardPage from './components/DashboardPage.jsx';
 import LandingPage from './components/LandingPage.jsx';
+import MessagesPage from './components/MessagesPage.jsx';
 import RegisterPage from './components/RegisterPage.jsx';
 import UsersPage from './components/UsersPage.jsx';
 import {
@@ -182,6 +183,10 @@ export default function App() {
           allUsers={users}
           setUsers={setUsers}
         />
+      ) : null}
+
+      {activePage === 'messages' ? (
+        <MessagesPage globalSearch={globalSearch} />
       ) : null}
 
       {activePage === 'reports' ? (

@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   IconBuilding,
+  IconChat,
   IconClassroom,
   IconCube,
   IconFolder,
@@ -11,6 +12,7 @@ import {
   IconTag,
   IconUsers,
 } from './Icons.jsx';
+import { getUnreadCount, subscribe } from '../data/messagesService.js';
 
 const navItems = [
   { key: 'dashboard', label: 'Dashboard', Icon: IconHome },
@@ -20,6 +22,7 @@ const navItems = [
   { key: 'categories', label: 'Categories', Icon: IconFolder },
   { key: 'classrooms', label: 'Classrooms', Icon: IconClassroom },
   { key: 'users', label: 'Users', Icon: IconUsers },
+  { key: 'messages', label: 'Messages', Icon: IconChat },
   { key: 'reports', label: 'Reports', Icon: IconReport },
 ];
 
@@ -34,6 +37,25 @@ export default function AdminLayout({
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+
+    async function refreshUnread() {
+      const count = await getUnreadCount();
+      if (active) {
+        setUnreadCount(count);
+      }
+    }
+
+    refreshUnread();
+    const unsubscribe = subscribe(refreshUnread);
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
 
   return (
     <div className={`admin-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
@@ -71,7 +93,17 @@ export default function AdminLayout({
                 <span className="sidebar-nav-icon">
                   <Icon size={20} />
                 </span>
-                {!sidebarCollapsed ? <span>{label}</span> : null}
+                {!sidebarCollapsed ? (
+                  <span className="sidebar-nav-label">{label}</span>
+                ) : null}
+                {key === 'messages' && unreadCount > 0 ? (
+                  <span
+                    className={`sidebar-unread-badge ${sidebarCollapsed ? 'sidebar-unread-badge-compact' : ''}`}
+                    aria-label={`${unreadCount} unread messages`}
+                  >
+                    {unreadCount > 99 ? '99+' : unreadCount}
+                  </span>
+                ) : null}
               </button>
             );
           })}
