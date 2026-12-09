@@ -1,0 +1,11 @@
+:root {
+  color-scheme: light;
+  --qcu-bg: #f8fafc;
+  --qcu-surface: #ffffff;
+  --qcu-border: #e2e8f0;
+  --qcu-text: #0f172a;
+  --qcu-text-muted: #64748b;
+  --qcu-primary: #2563eb;
+  --qcu-primary-soft: #eff6ff;
+  --qcu-primary-border: #bfdbfe;
+}
