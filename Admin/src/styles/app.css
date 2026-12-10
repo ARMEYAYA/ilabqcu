@@ -969,6 +969,158 @@ textarea {
   .network-printer { left: 5px; }
 }
 
+/* Screenshot-matched network floor plan and inspectors. */
+.network-dashboard { grid-template-columns: minmax(0, 1fr) minmax(215px, 27%); gap: 12px; }
+.network-toolbar { align-items: center; min-height: 42px; flex-wrap: nowrap; }
+.network-toolbar-controls { flex-direction: row; flex-wrap: wrap; gap: 3px 8px; }
+.network-floor { min-height: 505px; padding: 15px 24px 28px; }
+.network-infrastructure { position: absolute; z-index: 4; right: 24%; bottom: 31px; left: 24%; margin: 0; }
+.network-infrastructure-title { letter-spacing: 1px; }
+.network-equipment { width: 100%; justify-content: space-between; gap: 0; }
+.network-equipment-item { z-index: 2; }
+.network-equipment-item .network-equipment-icon { width: 38px; height: 22px; border-radius: 3px; }
+.network-equipment-item .network-equipment-icon svg { width: 34px; height: 23px; }
+.network-equipment-item.router .network-equipment-icon { width: 38px; height: 38px; }
+.network-equipment-item.router .network-equipment-icon svg { width: 28px; height: 26px; }
+.network-equipment-link { top: 13px; left: calc(100% + 2px); width: calc(50% + 1px); }
+.network-equipment-item.router + .network-equipment-item .network-equipment-link { display: none; }
+.network-table-grid { padding-bottom: 42px; }
+.network-table-grid.korphil { grid-template-columns: repeat(4, minmax(70px,1fr)); gap: 24px 12px; }
+.network-table-grid.korphil .network-pcs { gap: 5px 7px; }
+.network-table-grid.bautista { gap: 24px 24px; }
+.network-pcs { gap: 5px 8px; }
+.network-pc { min-width: 31px; }
+.pc-number { font-size: 7px; white-space: nowrap; }
+.network-printer { top: 10%; right: 10%; }
+.network-aisle { top: 48%; right: 5%; writing-mode: vertical-rl; }
+.network-door { bottom: 10px; }
+.network-legend { right: 8px; bottom: 7px; gap: 8px; }
+.network-sidebar { align-content: start; }
+.network-status-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.network-device-summary { display: grid; gap: 10px; }
+.network-device-summary-title { display: flex; align-items: center; gap: 9px; }
+.network-device-summary-title > div:last-child { display: grid; gap: 4px; }
+.network-device-summary-title strong { color: #1b2b45; font-size: .83rem; }
+.network-device-summary-title > div:last-child span { display: flex; align-items: center; gap: 4px; color: #16845c; font-size: .65rem; }
+.network-device-summary-title .network-device-badge { width: 36px; height: 36px; flex-basis: 36px; }
+.network-device-summary dl { display: grid; grid-template-columns: minmax(70px,1fr) minmax(0,1.3fr); gap: 8px 5px; margin: 0; font-size: .65rem; }
+.network-device-summary dt { color: #61718a; }
+.network-device-summary dd { margin: 0; color: #1e3b6a; font: .62rem ui-monospace,monospace; text-align: right; overflow-wrap: anywhere; }
+.network-device-summary-connections { display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid #e2eaf4; padding-top: 9px; }
+.network-device-summary-connections > span { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #d5e2f1; border-radius: 999px; padding: 4px 7px; color: #324b6e; font-size: .61rem; }
+.network-device-summary-connections > span:first-child { flex-basis: 100%; border: 0; padding: 0; color: #61718a; font: .55rem ui-monospace,monospace; letter-spacing: 1px; }
+.network-device-summary-connections .status-dot { width: 5px; height: 5px; }
+.network-device-summary-actions { display: flex; gap: 6px; }
+.network-device-summary-actions .btn { min-height: 30px; padding: 5px 10px; font-size: .69rem; }
+.network-modal-tools { display: flex; align-items: center; gap: 7px; }
+.network-modal-tools .btn { margin: 7px 0; padding: 7px 13px; }
+.network-device-modal { width: min(620px, 100%); }
+.network-device-modal-footer > div { display: flex; gap: 7px; }
+.network-report-form { display: grid; gap: 8px; border-top: 1px solid #e1e8f2; padding: 12px 20px; }
+.network-report-form label, .network-edit-form label { display: grid; gap: 5px; color: #53657f; font-size: .72rem; }
+.network-report-form textarea, .network-edit-form input { width: 100%; border: 1px solid #cfdaea; border-radius: 6px; padding: 8px; color: #1c2c45; font: inherit; }
+.network-report-form .btn { justify-self: end; }
+.network-edit-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.network-edit-form .btn { align-self: end; justify-self: start; }
+@media (max-width: 860px) {
+  .network-dashboard { grid-template-columns: minmax(0,1fr); }
+  .network-sidebar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .network-alerts { grid-column: 1/-1; }
+}
+@media (max-width: 640px) {
+  .network-toolbar { align-items: flex-start; flex-wrap: wrap; }
+  .network-toolbar-controls { flex-direction: column; align-items: flex-start; }
+  .network-floor { min-height: 540px; }
+  .network-infrastructure { right: 20%; left: 20%; bottom: 33px; }
+  .network-table-grid.bautista { gap: 24px 12px; }
+  .network-table-grid.korphil { grid-template-columns: repeat(2,minmax(75px,1fr)); }
+  .network-sidebar { grid-template-columns: 1fr; }
+  .network-alerts { grid-column: auto; }
+}
+
+/* Network map refresh: match the technical floor plan and device panels in the mockups. */
+.network-diagram-page { gap: 12px; }
+.network-toolbar { border-color: #cbdaf0; border-radius: 8px; padding: 7px 12px; box-shadow: 0 1px 2px rgba(15, 23, 42, .03); }
+.network-toolbar-controls { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.network-control-row { min-height: 30px; }
+.network-tab { min-height: 30px; border-color: #d6e2f3; border-radius: 6px; padding: 0 11px; color: #53657f; font-size: .75rem; }
+.network-tab.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+.network-room-label { color: #455773; font: 10px monospace; }
+.network-floor { min-height: 560px; border-color: #cbdaf0; border-radius: 8px; background-color: #fff; background-image: linear-gradient(#e4edfb 1px, transparent 1px), linear-gradient(90deg, #e4edfb 1px, transparent 1px); background-size: 16px 16px; padding: 18px 28px 30px; }
+.network-cable { stroke: #31aaa9; stroke-width: 1.4; opacity: .88; }
+.network-computer-cable { stroke: #35aaa6; stroke-width: 1.1; opacity: .9; }
+.network-equipment { gap: 20px; }
+.network-equipment-item { border: 0; background: transparent; padding: 0; cursor: pointer; }
+.network-equipment-item:hover .network-equipment-icon, .network-equipment-item:focus-visible .network-equipment-icon { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,.15); }
+.network-equipment-item:focus-visible { outline: 0; }
+.network-equipment-item.router .network-equipment-icon { width: 44px; height: 44px; border-radius: 50%; border-color: #2c9b9e; background: #35a5a7; color: #fff; }
+.network-equipment-item.router .network-equipment-icon svg { width: 30px; }
+.network-equipment-item.switch .network-equipment-icon { background: #e8f6f4; border-color: #9bcac7; }
+.network-equipment-item > span { white-space: nowrap; }
+.network-equipment-item.router > span { color: #1d4e72; font-weight: 700; }
+.network-infrastructure { margin-bottom: 14px; }
+.network-table { border-color: #bdcce0; border-radius: 6px; background: rgba(255,255,255,.86); }
+.network-pc { gap: 3px; }
+.network-pc[aria-pressed="true"] .pc-monitor { outline: 2px solid #2563eb; outline-offset: 2px; }
+.network-printer { top: 13%; right: 12%; left: auto; }
+.network-sidebar { gap: 10px; }
+.network-sidebar .card { border: 1px solid #cbdaf0; border-radius: 8px; padding: 13px; box-shadow: 0 1px 3px rgba(15,23,42,.03); }
+.network-summary { background: #fff; }
+.network-total { display: flex; align-items: baseline; gap: 8px; margin: 5px 0 9px; font-size: 1.85rem; }
+.network-total span { margin-left: 0; }
+.network-status-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.network-status-card { min-height: 40px; align-items: center; border-color: #d7e2f2; padding: 5px 3px; }
+.network-status-card strong { display: flex; align-items: center; gap: 4px; font-size: .78rem; }
+.network-status-card .status-dot { width: 5px; height: 5px; }
+.network-status-card span { font-size: .58rem; }
+.network-alert { padding: 9px 0; }
+.network-alert-copy { line-height: 1.4; }
+.network-modal-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; overflow-y: auto; background: rgba(15,23,42,.48); padding: 24px; }
+.network-device-modal { width: min(720px, 100%); max-height: min(90vh, 820px); overflow: auto; border: 1px solid #ccd9ea; border-radius: 10px; background: #fff; box-shadow: 0 22px 70px rgba(15,23,42,.24); color: #17243a; }
+.network-device-modal-header { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #e1e8f2; }
+.network-device-badge { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border: 1px solid #cbdaf0; border-radius: 8px; color: #277a83; }
+.network-device-badge.router { border-radius: 50%; background: #3ca7a7; color: #fff; }
+.network-device-badge svg { width: 30px; height: 27px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.network-device-title-wrap { min-width: 0; flex: 1; }
+.network-device-title-wrap h2 { margin: 0 0 3px; font-size: 1rem; }
+.network-device-title-wrap span { color: #62738d; font-size: .72rem; }
+.network-device-online { display: flex; align-items: center; gap: 5px; border-radius: 999px; background: #e9f8f1; padding: 4px 8px; color: #16764f; font-size: .7rem; }
+.network-modal-close { border: 0; background: transparent; color: #60718a; font-size: 1.35rem; cursor: pointer; }
+.network-device-actions { display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid #e1e8f2; }
+.network-device-tabs { display: flex; gap: 18px; }
+.network-device-tabs button { border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 12px 0 10px; color: #60718a; font-size: .76rem; cursor: pointer; }
+.network-device-tabs button.active { border-color: #2563eb; color: #1d4ed8; }
+.network-device-actions .btn { margin: 7px 0; padding: 7px 15px; }
+.network-device-modal-body { padding: 16px 20px; }
+.network-device-info-grid, .network-device-metrics { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.network-device-info-card, .network-device-metrics > div { border: 1px solid #d1deef; border-radius: 7px; padding: 12px; }
+.network-device-info-card h3, .network-connection-panel h3 { margin: 0 0 10px; color: #253650; font-size: .78rem; }
+.network-device-info-card dl { display: grid; grid-template-columns: minmax(80px, .85fr) minmax(0, 1.15fr); gap: 8px; margin: 0; font-size: .67rem; }
+.network-device-info-card dt { color: #64748b; }
+.network-device-info-card dd { margin: 0; color: #1d3d72; font-family: ui-monospace, monospace; text-align: right; overflow-wrap: anywhere; }
+.network-device-info-card dd.network-live { color: #129267; }
+.network-device-metrics { margin-top: 12px; }
+.network-device-metrics > div { display: grid; grid-template-columns: 1fr auto; gap: 8px; color: #53657f; font-size: .7rem; }
+.network-device-metrics strong { color: #15233d; font-size: .85rem; }
+.network-uptime-bars { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; }
+.network-uptime-bars i { height: 12px; border-radius: 2px; background: #20a875; }
+.network-sparkline { grid-column: 1 / -1; height: 24px; background: linear-gradient(165deg, transparent 48%, #3479ff 49%, #3479ff 52%, transparent 53%); }
+.network-ping-message { margin: 10px 0 0; color: #147b59; font-size: .74rem; }
+.network-connection-panel { min-height: 190px; }
+.network-connection-panel p { color: #60718a; font-size: .78rem; }
+.network-connection-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.network-connection-chips span { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #d1deef; border-radius: 999px; padding: 7px 10px; color: #28405f; font-size: .7rem; }
+.network-connection-chips .status-dot { width: 6px; height: 6px; }
+.network-device-modal-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #e1e8f2; padding: 11px 20px; }
+.network-device-modal-footer > span { color: #71819a; font-size: .65rem; }
+@media (max-width: 640px) {
+  .network-device-info-grid, .network-device-metrics { grid-template-columns: 1fr; }
+  .network-device-modal-header { flex-wrap: wrap; padding: 14px; }
+  .network-device-title-wrap { flex-basis: calc(100% - 62px); }
+  .network-device-online { margin-left: 50px; }
+  .network-device-modal-body { padding: 12px; }
+}
+
 .stat-card {
   padding: 20px;
   display: flex;
@@ -3351,4 +3503,92 @@ textarea {
   .auth-card {
     padding: 22px 18px;
   }
+}
+
+/* Final network diagram overrides: preserve the reference proportions at admin widths. */
+.network-modal-backdrop { z-index: 1200; }
+.network-device-modal { width: min(620px, 100%); }
+.network-infrastructure { top: 54%; right: 10%; bottom: auto; left: 10%; margin: 0; transform: translateY(-50%); }
+.network-infrastructure-title { position: absolute; bottom: 100%; left: 50%; margin-bottom: 4px; white-space: nowrap; transform: translateX(-50%); }
+.network-infrastructure.korphil { top: auto; bottom: 68px; transform: none; }
+.network-equipment { position: relative; display: grid; width: 100%; height: 54px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; justify-items: center; gap: 0; }
+.network-equipment::before { position: absolute; z-index: 1; top: 21px; right: 16.666%; left: 16.666%; height: 2px; background: #31aaa9; content: ''; }
+.network-equipment-item { position: relative; z-index: 2; display: grid; width: 54px; height: 52px; justify-items: center; align-content: center; gap: 3px; }
+.network-equipment-item .network-equipment-icon { width: 38px; height: 24px; }
+.network-equipment-item.router .network-equipment-icon { width: 44px; height: 44px; }
+.network-equipment-link { display: none; }
+.network-table-grid.bautista { gap: 64px 24px; }
+.network-table-grid.korphil { gap: 64px 12px; }
+.floor-back { position: absolute; z-index: 3; bottom: 28px; left: 32%; width: 36%; margin: 0; }
+.network-status-card { min-height: 39px; }
+.network-device-summary .network-device-badge.switch { border-radius: 4px; background: #eff8f8; }
+.network-device-summary .network-device-badge.router { border-radius: 50%; }
+.network-edit-form { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.network-report-form { background: #fff; }
+@media (max-width: 640px) {
+  .network-device-modal { width: 100%; }
+  .network-infrastructure { top: 54%; right: 8%; bottom: auto; left: 8%; }
+  .network-equipment { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .network-table-grid.bautista { gap: 54px 12px; }
+  .network-table-grid.korphil { gap: 54px 12px; }
+  .floor-back { bottom: 30px; }
+}
+.network-add-pc { flex: 0 0 auto; min-height: 30px; padding: 5px 10px; font-size: .69rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.network-selected { align-content: start; }
+.network-pc-modal { width: min(460px,100%); }
+.network-pc-form { display: grid; gap: 12px; padding: 16px 20px; }
+.network-pc-form label { display: grid; gap: 5px; color: #53657f; font-size: .73rem; }
+.network-form-error { margin: 0; border: 1px solid #fecaca; border-radius: 6px; background: #fef2f2; padding: 8px 10px; color: #b91c1c; font-size: .73rem; }
+.network-pc-form input, .network-pc-form select { width: 100%; min-height: 36px; border: 1px solid #cfdaea; border-radius: 6px; background: #fff; padding: 7px 9px; color: #1c2c45; font: inherit; }
+.network-pc-form .network-device-modal-footer { margin: 4px -20px -16px; }
+.network-pc-delete-confirm { padding: 16px 20px 20px; color: #53657f; font-size: .82rem; }
+.network-pc-delete-confirm > div { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+@media (max-width: 640px) {
+  .network-room-label { align-items: flex-start; flex-wrap: wrap; }
+  .network-pc-modal { width: 100%; }
+}
+.network-router-overview { display: grid; gap: 12px; }
+.network-connected-section h3, .network-switch-port-card h3, .network-switch-connected h3 { margin: 0; color: #253650; font-size: .72rem; font-weight: 600; }
+.network-connected-section { display: grid; gap: 8px; }
+.network-connection-chip-button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #d1deef; border-radius: 999px; background: #fff; padding: 6px 10px; color: #28405f; font-size: .66rem; cursor: pointer; }
+.network-connection-chip-button:hover { border-color: #2563eb; background: #f7faff; }
+.network-connection-chip-button strong { color: #203b62; font-weight: 600; }
+.network-connection-chip-button .status-dot { width: 6px; height: 6px; flex: 0 0 auto; }
+.network-connection-chip-button.compact { padding: 5px 8px; font: .62rem ui-monospace,monospace; }
+.network-device-metric { min-width: 0; display: grid; gap: 8px; border: 1px solid #d1deef; border-radius: 7px; padding: 10px; }
+.network-device-metric-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #61718a; font-size: .65rem; }
+.network-device-metric-heading strong { color: #15233d; font-size: .83rem; }
+.network-uptime-bars i.warning { background: #e8a600; }
+.network-metric-dates { display: flex; justify-content: space-between; color: #71819a; font-size: .57rem; }
+.network-sparkline { display: block; width: 100%; height: 30px; overflow: visible; }
+.network-sparkline polyline { fill: none; stroke: #3479ff; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.network-router-overview .network-device-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.network-switch-overview { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 12px; }
+.network-switch-column { display: grid; align-content: start; gap: 12px; }
+.network-switch-column .network-device-info-card dl { grid-template-columns: minmax(68px,.85fr) minmax(0,1.15fr); }
+.network-switch-port-card, .network-switch-connected { border: 1px solid #d1deef; border-radius: 7px; padding: 10px; }
+.network-switch-port-card > header, .network-switch-connected > header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.network-switch-port-card > header strong { color: #253650; font: 600 .67rem ui-monospace,monospace; }
+.network-switch-connected > header > span { color: #61718a; font-size: .62rem; }
+.network-port-grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 4px; }
+.network-port { min-width: 0; height: 12px; border: 1px solid transparent; border-radius: 2px; background: #1da66c; cursor: pointer; }
+.network-port.degraded { background: #efa900; }
+.network-port.down { background: #e13d46; }
+.network-port.free { border-color: #cbd9eb; background: #fff; }
+.network-port.selected { outline: 2px solid #2563eb; outline-offset: 1px; }
+.network-port-legend { display: flex; flex-wrap: wrap; gap: 5px 9px; margin-top: 9px; color: #53657f; font-size: .57rem; }
+.network-port-legend > span { display: inline-flex; align-items: center; gap: 4px; }
+.network-port-legend i { width: 5px; height: 5px; border-radius: 50%; background: #1da66c; }
+.network-port-legend i.degraded { background: #efa900; }
+.network-port-legend i.down { background: #e13d46; }
+.network-port-legend i.free { border: 1px solid #a9bad1; background: #fff; }
+.network-port-selection { margin: 7px 0 0; color: #42618c; font: .6rem ui-monospace,monospace; }
+.network-switch-connected .network-connection-chips { gap: 5px; }
+.network-switch-metrics { grid-template-columns: 1fr; gap: 8px; }
+.network-switch-metrics .network-device-metric { padding: 8px; }
+.network-device-actions .network-device-tabs button { padding-top: 11px; }
+@media (max-width: 640px) {
+  .network-switch-overview { grid-template-columns: 1fr; }
+  .network-router-overview .network-device-metrics { grid-template-columns: 1fr; }
+  .network-connection-chip-button { flex-wrap: wrap; white-space: normal; }
 }
