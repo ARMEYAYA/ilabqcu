@@ -7,6 +7,7 @@ import BlockedSitesPage from './components/BlockedSitesPage.jsx';
 import DashboardPage from './components/DashboardPage.jsx';
 import LandingPage from './components/LandingPage.jsx';
 import MessagesPage from './components/MessagesPage.jsx';
+import NetworkDiagramPage from './components/NetworkDiagram.jsx';
 import RegisterPage from './components/RegisterPage.jsx';
 import RemoteSupportPage from './components/RemoteSupportPage.jsx';
 import {
@@ -14,7 +15,6 @@ import {
   BuildingsPage,
   CategoriesPage,
   ClassroomsPage,
-  NetworkDiagramPage,
   ReportsPage,
 } from './components/ResourcesPages.jsx';
 import UsersPage from './components/UsersPage.jsx';
