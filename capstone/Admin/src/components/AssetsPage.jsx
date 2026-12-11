@@ -65,6 +65,9 @@ export default function AssetsPage({
       name: '',
       serialNumber: '',
       terminalNumber: '',
+      switchPort: '',
+      ipAddress: '',
+      terminal: '',
       expiryDate: '',
       classroomId: String(classrooms[0]?.id ?? ''),
       buildingId: String(buildings[0]?.id ?? ''),
@@ -81,6 +84,9 @@ export default function AssetsPage({
       name: row.name,
       serialNumber: row.serialNumber,
       terminalNumber: row.terminalNumber ?? '',
+      switchPort: row.switchPort ?? '',
+      ipAddress: row.ipAddress ?? '',
+      terminal: row.terminal ?? '',
       assetCode: row.assetCode,
       expiryDate: row.expiryDate ?? '',
       classroomId: String(row.classroomId ?? ''),
@@ -394,6 +400,38 @@ export default function AssetsPage({
               onChange={(e) => setForm({ ...form, terminalNumber: e.target.value })}
             />
           </label>
+          {form.status === 'in_use' ? (
+            <>
+              <label className="form-field">
+                <span className="form-label">Switch Port</span>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={form.switchPort ?? ''}
+                  onChange={(e) => setForm({ ...form, switchPort: e.target.value })}
+                />
+              </label>
+              <label className="form-field">
+                <span className="form-label">IP Address</span>
+                <input
+                  type="text"
+                  className="form-control"
+                  inputMode="decimal"
+                  value={form.ipAddress ?? ''}
+                  onChange={(e) => setForm({ ...form, ipAddress: e.target.value })}
+                />
+              </label>
+              <label className="form-field">
+                <span className="form-label">Terminal</span>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={form.terminal ?? ''}
+                  onChange={(e) => setForm({ ...form, terminal: e.target.value })}
+                />
+              </label>
+            </>
+          ) : null}
           <label className="form-field">
             <span className="form-label">Classroom *</span>
             <select

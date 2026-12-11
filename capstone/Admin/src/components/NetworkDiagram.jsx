@@ -81,6 +81,80 @@ function NetworkEquipmentIcon({ type }) {
   );
 }
 
+function NetworkDeviceDetailsModal({ device, lab, room, floor, initialTab, onClose, onSelectDevice }) {
+  const [tab, setTab] = useState(initialTab);
+  const [selectedPort, setSelectedPort] = useState(null);
+  const [notice, setNotice] = useState('');
+  const [editing, setEditing] = useState(false);
+  const [deviceName, setDeviceName] = useState(`${device.id}-${lab.key === 'bautista' ? 'BAU' : 'KOR'}-${room}`);
+  const [nameDraft, setNameDraft] = useState(deviceName);
+  const labCode = lab.key === 'bautista' ? 'BAU' : 'KOR';
+  const subnet = lab.key === 'bautista' ? '20' : '30';
+  const ip = `10.${subnet}.${floor}.${device.id === 'R1' ? '1' : device.id === 'SW1' ? '2' : '3'}`;
+  const name = deviceName;
+  const titleName = name === `${device.id}-${labCode}-${room}` ? `${device.id} - ${labCode} - ${room}` : name;
+  const tables = device.id === 'R1' ? [] : lab.tables.filter((_, index) => (device.id === 'SW1' ? index % 2 === 0 : index % 2 === 1));
+  const pcCount = tables.reduce((total, table) => total + table.count, 0);
+  const activePortCount = Math.min(24, pcCount + 1);
+  const degradedPortIndex = activePortCount - 1;
+  const ports = Array.from({ length: 24 }, (_, index) => ({
+    status: index === 6 ? 'down' : index === degradedPortIndex ? 'degraded' : index < activePortCount ? 'up' : 'free',
+    label: index === 6 ? 'TC-07 · down' : index === degradedPortIndex ? 'TC-21 · degraded' : index < activePortCount ? `Port ${index + 1} · up` : `Port ${index + 1} · free`,
+  }));
+
+  return (
+    <div className="network-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <section className={`network-device-modal ${device.type}`} role="dialog" aria-modal="true" aria-labelledby="network-device-title">
+        <header className="network-device-modal-header">
+          <div className={`network-device-badge ${device.type}`}><NetworkEquipmentIcon type={device.type} /></div>
+          <div className="network-device-title-wrap">{editing ? <input className="network-device-name-input" aria-label="Device name" value={nameDraft} onChange={(event) => setNameDraft(event.target.value)} /> : <h2 id="network-device-title">{titleName}</h2>}<span>{device.label} · {lab.name} · Floor {floor} · Room {room}</span></div>
+          <span className="network-device-online"><i className="status-dot online" /> Online</span>
+          <button type="button" className="btn btn-secondary" onClick={() => setNotice(`Ping response · ${device.id} replied in 2 ms`)}>Ping</button>
+          {device.type === 'router' && (editing ? <><button type="button" className="btn btn-primary" onClick={() => { if (nameDraft.trim()) setDeviceName(nameDraft.trim()); setEditing(false); }}>Save</button><button type="button" className="btn btn-secondary" onClick={() => { setNameDraft(name); setEditing(false); }}>Cancel</button></> : <button type="button" className="btn btn-secondary" onClick={() => { setNameDraft(name); setEditing(true); }}>Edit</button>)}
+          <button type="button" className="network-modal-close" onClick={onClose} aria-label="Close device details">×</button>
+        </header>
+        <div className="network-device-actions">
+          <div className="network-device-tabs" role="tablist" aria-label="Device details">
+            <button type="button" role="tab" aria-selected={tab === 'overview'} className={tab === 'overview' ? 'active' : ''} onClick={() => setTab('overview')}>Overview</button>
+            <button type="button" role="tab" aria-selected={tab === 'connections'} className={tab === 'connections' ? 'active' : ''} onClick={() => setTab('connections')}>Connections</button>
+          </div>
+        </div>
+        <div className="network-device-modal-body">
+          {tab === 'overview' && device.type === 'router' ? (
+            <div className="network-router-overview">
+              <div className="network-device-info-grid">
+                <div className="network-device-info-card"><h3>Network</h3><dl><dt>Device name</dt><dd>{name}</dd><dt>IP address</dt><dd>{ip}</dd><dt>MAC</dt><dd>00:1A:2B:5C:01:F0</dd><dt>Gateway</dt><dd>10.{subnet}.0.1</dd><dt>Subnet</dt><dd>255.255.255.0</dd><dt>Uptime</dt><dd>18d 4h</dd><dt>Last seen</dt><dd className="network-live">Just now</dd></dl></div>
+                <div className="network-device-info-card"><h3>Hardware &amp; asset</h3><dl><dt>Type</dt><dd>Router</dd><dt>Brand</dt><dd>Cisco</dd><dt>Model</dt><dd>ISR 4321</dd><dt>Serial</dt><dd>FD02231A0BX</dd><dt>Asset tag</dt><dd>QCU-{labCode}-{room}-R1</dd><dt>Firmware</dt><dd>IOS XE 17.6</dd><dt>Purchased</dt><dd>Jun 12, 2024</dd><dt>Warranty</dt><dd>Until Jun 2027</dd></dl></div>
+              </div>
+              <section className="network-connected-section"><h3>Connected devices</h3><div className="network-connection-chips">{[
+                { id: 'SW1', port: 'Gi0/1' },
+                { id: 'SW2', port: 'Gi0/2' },
+              ].map(({ id, port }) => <button type="button" className="network-connection-chip-button" key={id} onClick={() => onSelectDevice({ id, type: 'switch', label: 'Switch' })}><i className="status-dot online" /><strong>{id}</strong><span>{port} · 1 Gbps · up</span></button>)}</div></section>
+              <div className="network-device-metrics"><div className="network-device-metric"><div className="network-device-metric-heading"><span>Uptime · 7 days</span><strong>99.8%</strong></div><div className="network-uptime-bars">{Array.from({ length: 7 }, (_, index) => <i className={index === 3 ? 'warning' : ''} key={index} />)}</div><div className="network-metric-dates"><span>Dec 3</span><span>Today</span></div></div><div className="network-device-metric"><div className="network-device-metric-heading"><span>Latency · avg</span><strong>2 ms</strong></div><svg className="network-sparkline" viewBox="0 0 220 30" preserveAspectRatio="none" aria-label="Latency trend"><polyline points="0,19 20,17 40,20 60,15 80,17 100,15 120,5 140,17 160,18 180,16 200,18 220,17" /></svg></div></div>
+            </div>
+          ) : null}
+          {tab === 'overview' && device.type === 'switch' ? (
+            <div className="network-switch-overview">
+              <div className="network-switch-column">
+                <div className="network-device-info-card"><h3>Network</h3><dl><dt>Device name</dt><dd>{name}</dd><dt>IP address</dt><dd>{ip}</dd><dt>MAC</dt><dd>00:1A:2B:7D:11:A4</dd><dt>VLAN</dt><dd>{subnet} (Lab-{room})</dd><dt>Subnet</dt><dd>255.255.255.0</dd><dt>Uptime</dt><dd>32d 9h</dd><dt>Last seen</dt><dd className="network-live">Just now</dd></dl></div>
+                <div className="network-device-info-card"><h3>Hardware &amp; asset</h3><dl><dt>Type</dt><dd>Switch</dd><dt>Brand</dt><dd>Cisco</dd><dt>Model</dt><dd>Catalyst 2960 24-port</dd><dt>Serial</dt><dd>F0C2214X1KQ</dd><dt>Asset tag</dt><dd>QCU-{labCode}-{room}-{device.id}</dd><dt>Firmware</dt><dd>IOS 15.2(7)E</dd><dt>Purchased</dt><dd>Aug 3, 2023</dd><dt>Warranty</dt><dd>Until Aug 2026</dd></dl></div>
+              </div>
+              <div className="network-switch-column">
+                <section className="network-switch-port-card"><header><h3>Ports</h3><strong>{activePortCount}/24</strong></header><div className="network-port-grid">{ports.map((port, index) => <button type="button" key={index} className={`network-port ${port.status}${selectedPort === index ? ' selected' : ''}`} aria-label={port.label} aria-pressed={selectedPort === index} title={port.label} onClick={() => setSelectedPort(index)} />)}</div><div className="network-port-legend"><span><i />Up</span><span><i className="down" />Down</span><span><i className="free" />Free</span><span>1 degraded (TC-21)</span><span>1 down (TC-07)</span></div>{selectedPort !== null && <p className="network-port-selection" role="status">Port {selectedPort + 1}: {ports[selectedPort].label}</p>}</section>
+                <section className="network-switch-connected"><header><h3>Connected devices</h3><span>{pcCount} PCs</span></header><div className="network-connection-chips">{tables.map((table) => <button className="network-connection-chip-button compact" type="button" key={table.name} onClick={() => setTab('connections')}>{table.name} · {table.count} PCs</button>)}</div></section>
+                <div className="network-device-metrics network-switch-metrics"><div className="network-device-metric"><div className="network-device-metric-heading"><span>Uptime · 7 days</span><strong>100%</strong></div><div className="network-uptime-bars">{Array.from({ length: 7 }, (_, index) => <i key={index} />)}</div><div className="network-device-metric-heading"><span>Traffic · avg 84 Mbps</span></div><svg className="network-sparkline" viewBox="0 0 220 30" preserveAspectRatio="none" aria-label="Network traffic trend"><polyline points="0,20 20,15 40,19 60,13 80,17 100,12 120,18 140,14 160,19 180,12 200,17 220,13" /></svg></div></div>
+              </div>
+            </div>
+          ) : null}
+          {tab === 'connections' ? <div className="network-connection-panel"><h3>{device.type === 'router' ? 'Connected switches' : 'Connected devices'}</h3><p>{device.type === 'router' ? 'Router uplinks to the room access switches.' : `${device.id} serves ${tables.map((table) => table.name).join(', ')}.`}</p><div className="network-connection-chips">{(device.type === 'router' ? ['SW1 · Gi0/1 · 1 Gbps · up', 'SW2 · Gi0/2 · 1 Gbps · up'] : tables.flatMap((table) => Array.from({ length: table.count }, (_, index) => `${table.name} · PC ${index + 1} · Fa0/${index + 1} · up`))).map((connection) => <span key={connection}><i className="status-dot online" />{connection}</span>)}</div></div> : null}
+          {notice && <p className="network-ping-message" role="status">{notice}</p>}
+        </div>
+        <footer className="network-device-modal-footer"><span>Last updated by AD · Dec 9, 2026</span><div><button type="button" className="btn btn-secondary" onClick={() => setNotice(`Issue report opened for ${device.id}.`)}>Report issue</button><button type="button" className="btn btn-primary" onClick={onClose}>Close</button></div></footer>
+      </section>
+    </div>
+  );
+}
+
 export default function NetworkDiagramPage() {
   const [activeLab, setActiveLab] = useState('bautista');
   const [activeFloor, setActiveFloor] = useState(networkLabs.bautista.floors[0]);
@@ -88,11 +162,11 @@ export default function NetworkDiagramPage() {
   const [selectedPc, setSelectedPc] = useState(null);
   const [selectedDevice, setSelectedDevice] = useState(null);
   const [deviceModalOpen, setDeviceModalOpen] = useState(false);
-  const [deviceTab, setDeviceTab] = useState('overview');
+  const [deviceModalTab, setDeviceModalTab] = useState('overview');
   const [pingMessage, setPingMessage] = useState('');
   const [networkConnections, setNetworkConnections] = useState(null);
   const floorRef = useRef(null);
-  const switchRef = useRef(null);
+  const equipmentRefs = useRef({});
   const lab = networkLabs[activeLab];
   const roomLabel = activeLab === 'bautista' ? `Room ${activeRoom}` : lab.room;
   const pcCount = lab.tables.reduce((total, table) => total + table.count, 0);
@@ -103,14 +177,18 @@ export default function NetworkDiagramPage() {
     }
     return counts;
   }, { online: 0, warning: 0, critical: 0, offline: 0 });
-
   function selectPc(table, pc) {
     const tableNumber =
       Number(table.replace('Table ', '')) || table.charCodeAt(table.length - 1) - 64;
+    const labCode = activeLab === 'bautista' ? 'BAU' : 'KOR';
+    const subnet = activeLab === 'bautista' ? '20' : '30';
     setSelectedPc({
       table,
       pc,
       tableNumber,
+      deviceName: `PC-${labCode}-${activeRoom}-T${String(tableNumber).padStart(2, '0')}-${String(pc).padStart(2, '0')}`,
+      ipAddress: `192.168.${subnet}.${pc + tableNumber * 10}`,
+      switchId: tableNumber % 2 === 1 ? 'SW1' : 'SW2',
       status: lab.statuses[`${table}:${pc}`] ?? 'online',
     });
   }
@@ -125,39 +203,59 @@ export default function NetworkDiagramPage() {
 
   useLayoutEffect(() => {
     const floorElement = floorRef.current;
-    const switchElement = switchRef.current;
-    if (!floorElement || !switchElement) return undefined;
+    if (!floorElement) return undefined;
 
     function updateConnections() {
       const floorBounds = floorElement.getBoundingClientRect();
-      const switchBounds = switchElement.getBoundingClientRect();
-      const computers = Array.from(floorElement.querySelectorAll('.network-pc'));
-      if (!computers.length) return;
-
-      const targets = computers.map((computer) => {
-        const bounds = computer.getBoundingClientRect();
+      const equipmentPoint = (id, edge) => {
+        const element = equipmentRefs.current[id];
+        if (!element) return null;
+        const bounds = element.getBoundingClientRect();
         return {
           x: bounds.left + bounds.width / 2 - floorBounds.left,
-          y: bounds.bottom - floorBounds.top,
+          y: (edge === 'center'
+            ? bounds.top + bounds.height / 2
+            : edge === 'top' ? bounds.top : bounds.bottom) - floorBounds.top,
         };
-      });
-      const source = {
-        x: switchBounds.left + switchBounds.width / 2 - floorBounds.left,
-        y: switchBounds.bottom - floorBounds.top,
       };
-      const busY = Math.min(
-        floorBounds.height - 48,
-        Math.max(source.y + 44, ...targets.map((target) => target.y + 18)),
-      );
-      const rightEdge = floorBounds.width - 14;
-      const busStart = Math.min(...targets.map((target) => target.x));
-      const busEnd = Math.max(...targets.map((target) => target.x));
+      const tables = Array.from(floorElement.querySelectorAll('.network-table'));
+      if (!tables.length) return;
+      const router = equipmentPoint('R1', 'center');
+      const switch1 = equipmentPoint('SW1', 'center');
+      const switch2 = equipmentPoint('SW2', 'center');
+      if (!router || !switch1 || !switch2) return;
+
+      const tableConnections = tables.map((tableElement, index) => {
+        const tableBounds = tableElement.getBoundingClientRect();
+        const isUpperTable = tableBounds.top < floorBounds.top + floorBounds.height / 2;
+        const busY = (isUpperTable ? tableBounds.bottom : tableBounds.top) - floorBounds.top;
+        const computers = Array.from(tableElement.querySelectorAll('.network-pc'));
+        const targets = computers.map((computer) => {
+          const bounds = computer.getBoundingClientRect();
+          return {
+            x: bounds.left + bounds.width / 2 - floorBounds.left,
+            y: (isUpperTable ? bounds.bottom : bounds.top) - floorBounds.top,
+          };
+        });
+        const switchPoint = index % 2 === 0 ? switch1 : switch2;
+        const busStart = Math.min(switchPoint.x, ...targets.map((target) => target.x));
+        const busEnd = Math.max(switchPoint.x, ...targets.map((target) => target.x));
+        const bus = `M ${busStart} ${busY} H ${busEnd}`;
+        const uplink = `M ${switchPoint.x} ${switchPoint.y} V ${busY}`;
+        const branches = targets.map((target) => `M ${target.x} ${target.y} V ${busY}`);
+        return { bus, uplink, branches };
+      });
 
       setNetworkConnections({
         width: floorBounds.width,
         height: floorBounds.height,
-        trunk: `M ${source.x} ${source.y} V ${source.y + 10} H ${rightEdge} V ${busY} H ${busStart} H ${busEnd}`,
-        branches: targets.map((target) => `M ${target.x} ${target.y} V ${busY}`),
+        equipment: [
+          `M ${router.x} ${router.y} H ${switch1.x}`,
+          `M ${router.x} ${router.y} H ${switch2.x}`,
+        ],
+        tableBuses: tableConnections.map(({ bus }) => bus),
+        uplinks: tableConnections.map(({ uplink }) => uplink),
+        branches: tableConnections.flatMap(({ branches }) => branches),
       });
     }
 
@@ -259,7 +357,15 @@ export default function NetworkDiagramPage() {
               preserveAspectRatio="none"
               aria-hidden="true"
             >
-              <path className="network-cable" d={networkConnections.trunk} />
+              {networkConnections.tableBuses.map((path, index) => (
+                <path className="network-cable network-table-bus" d={path} key={`bus-${index}`} />
+              ))}
+              {networkConnections.uplinks.map((path, index) => (
+                <path className="network-cable" d={path} key={`uplink-${index}`} />
+              ))}
+              {networkConnections.equipment.map((path, index) => (
+                <path className="network-cable network-equipment-cable" d={path} key={`equipment-${index}`} />
+              ))}
               {networkConnections.branches.map((path, index) => (
                 <path className="network-cable network-computer-cable" d={path} key={index} />
               ))}
@@ -277,7 +383,7 @@ export default function NetworkDiagramPage() {
               ].map(({ id, type, label }, index) => (
                 <button className={`network-equipment-item ${type} ${id.toLowerCase()}`} key={id} type="button" onClick={() => { setSelectedDevice({ id, type, label }); setSelectedPc(null); setPingMessage(''); }} aria-label={`View ${id} ${label} details`}>
                   <div
-                    ref={id === 'SW2' ? switchRef : undefined}
+                    ref={(element) => { equipmentRefs.current[id] = element; }}
                     className={`network-equipment-icon ${type}`}
                   >
                     <NetworkEquipmentIcon type={type} />
@@ -355,7 +461,7 @@ export default function NetworkDiagramPage() {
               <div className="network-device-summary-title"><div className={`network-device-badge ${selectedDevice.type}`}><NetworkEquipmentIcon type={selectedDevice.type} /></div><div><strong>{selectedDevice.label} {selectedDevice.id}</strong><span><i className="status-dot online" /> Online</span></div></div>
               <dl><dt>Device name</dt><dd>{selectedDevice.id}-{activeLab === 'bautista' ? 'BAU' : 'KOR'}-{activeRoom}</dd><dt>IP address</dt><dd>10.{activeLab === 'bautista' ? '20' : '30'}.{activeFloor}.{selectedDevice.id === 'R1' ? '1' : selectedDevice.id === 'SW1' ? '2' : '3'}</dd><dt>Model</dt><dd>{selectedDevice.id === 'R1' ? 'Cisco ISR 4321' : 'Cisco Catalyst 2960'}</dd><dt>Uptime</dt><dd>18d 4h</dd><dt>Ports used</dt><dd>{selectedDevice.id === 'R1' ? '3/4' : '17/24'}</dd></dl>
               <div className="network-device-summary-connections"><span>CONNECTED</span>{(selectedDevice.id === 'R1' ? ['SW1', 'SW2'] : selectedDevice.id === 'SW1' ? ['R1', 'TCP-01–08'] : ['R1', 'TCP-17–24']).map((name) => <span key={name}><i className="status-dot online" />{name}</span>)}</div>
-              <div className="network-device-summary-actions"><button type="button" className="btn btn-primary" onClick={() => setPingMessage('Ping response · 2 ms')}>Ping</button><button type="button" className="btn btn-secondary" onClick={() => { setDeviceTab('overview'); setDeviceModalOpen(true); }}>View details</button></div>
+              <div className="network-device-summary-actions"><button type="button" className="btn btn-primary" onClick={() => setPingMessage('Ping response · 2 ms')}>Ping</button><button type="button" className="btn btn-secondary" onClick={() => { setDeviceModalTab('overview'); setDeviceModalOpen(true); }}>View details</button></div>
               {pingMessage && <span className="network-ping-message" role="status">{pingMessage}</span>}
             </section>
           )}
@@ -375,17 +481,12 @@ export default function NetworkDiagramPage() {
                   ×
                 </button>
               </div>
-              <span className={`network-selected-status ${selectedPc.status}`}>
-                <i className={`status-dot ${selectedPc.status}`} />
-                {statusLabels[selectedPc.status]}
-              </span>
-              <span className="network-ip">
-                192.168.{activeLab === 'bautista' ? '20' : '30'}.
-                {selectedPc.pc + selectedPc.tableNumber * 10}
-              </span>
-              <span className="network-selected-hint">
-                Click another computer to view its status.
-              </span>
+              <dl className="network-pc-details">
+                <dt>Device name</dt><dd>{selectedPc.deviceName}</dd>
+                <dt>IP address</dt><dd>{selectedPc.ipAddress}</dd>
+                <dt>Connected switch</dt><dd><button type="button" className="network-pc-switch-link" onClick={() => { setSelectedDevice({ id: selectedPc.switchId, type: 'switch', label: 'Switch' }); setDeviceModalTab('connections'); setDeviceModalOpen(true); }}>{selectedPc.switchId}</button></dd>
+                <dt>Status</dt><dd className={`network-pc-status ${selectedPc.status}`}><i className={`status-dot ${selectedPc.status}`} />{statusLabels[selectedPc.status]}</dd>
+              </dl>
             </section>
           )}
 
@@ -413,30 +514,7 @@ export default function NetworkDiagramPage() {
           </section>
         </aside>
       </div>
-      {deviceModalOpen && selectedDevice && (
-        <div className="network-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedDevice(null); }}>
-          <section className="network-device-modal" role="dialog" aria-modal="true" aria-labelledby="network-device-title">
-            <header className="network-device-modal-header">
-              <div className={`network-device-badge ${selectedDevice.type}`}><NetworkEquipmentIcon type={selectedDevice.type} /></div>
-              <div className="network-device-title-wrap"><h2 id="network-device-title">{selectedDevice.type === 'router' ? `R1 - ${activeLab === 'bautista' ? 'BAU' : 'KOR'} - ${activeRoom}` : `${selectedDevice.type === 'switch' ? 'SW1' : 'SRV1'} - ${activeLab === 'bautista' ? 'BAU' : 'KOR'} - ${activeRoom}`}</h2><span>{selectedDevice.label} · {lab.name} · Floor {activeFloor} · {roomLabel}</span></div>
-              <span className="network-device-online"><i className="status-dot online" /> Online</span>
-              <button type="button" className="network-modal-close" onClick={() => setDeviceModalOpen(false)} aria-label="Close device details">×</button>
-            </header>
-            <div className="network-device-actions"><div className="network-device-tabs" role="tablist"><button type="button" className={deviceTab === 'overview' ? 'active' : ''} onClick={() => setDeviceTab('overview')}>Overview</button><button type="button" className={deviceTab === 'connections' ? 'active' : ''} onClick={() => setDeviceTab('connections')}>Connections</button></div><button type="button" className="btn btn-primary" onClick={() => setPingMessage('Ping request sent · device responded in 2 ms')}>Ping</button></div>
-            <div className="network-device-modal-body">
-              {deviceTab === 'overview' ? <>
-                <div className="network-device-info-grid">
-                  <div className="network-device-info-card"><h3>Network</h3><dl><dt>Device name</dt><dd>{selectedDevice.type === 'router' ? 'R1' : selectedDevice.type === 'switch' ? 'SW1' : 'SRV1'}-{activeLab === 'bautista' ? 'BAU' : 'KOR'}-{activeRoom}</dd><dt>IP address</dt><dd>{selectedDevice.type === 'router' ? '10.20.5.1' : selectedDevice.type === 'switch' ? '10.20.5.2' : '10.20.5.10'}</dd><dt>MAC</dt><dd>00:1A:2B:5C:01:F0</dd><dt>Subnet</dt><dd>255.255.255.0</dd><dt>Uptime</dt><dd>18d 4h</dd><dt>Last seen</dt><dd className="network-live">Just now</dd></dl></div>
-                  <div className="network-device-info-card"><h3>Hardware &amp; asset</h3><dl><dt>Type</dt><dd>{selectedDevice.label}</dd><dt>Brand</dt><dd>Cisco</dd><dt>Model</dt><dd>{selectedDevice.type === 'router' ? 'ISR 4321' : selectedDevice.type === 'switch' ? 'Catalyst 2960 24-port' : 'PowerEdge R240'}</dd><dt>Serial</dt><dd>F0C2214X1KQ</dd><dt>Asset tag</dt><dd>QCU-{activeLab.toUpperCase()}-{activeRoom}-R1</dd><dt>Firmware</dt><dd>IOS XE 17.6</dd><dt>Warranty</dt><dd>Until Jun 2027</dd></dl></div>
-                </div>
-                {pingMessage && <p className="network-ping-message" role="status">{pingMessage}</p>}
-                <div className="network-device-metrics"><div><span>Uptime · 7 days</span><strong>99.8%</strong><div className="network-uptime-bars">{Array.from({ length: 7 }, (_, i) => <i key={i} />)}</div></div><div><span>Latency · avg</span><strong>2 ms</strong><div className="network-sparkline" /></div></div>
-              </> : <div className="network-connection-panel"><h3>Connected devices</h3><p>This device links the room network to its access switches and endpoints.</p><div className="network-connection-chips">{(selectedDevice.type === 'router' ? ['SW1 · Gi0/1 · 1 Gbps · up', 'SW2 · Gi0/2 · 1 Gbps · up'] : lab.tables.map((table) => `${table.name} · ${table.count} PCs`)).map((connection) => <span key={connection}><i className="status-dot online" />{connection}</span>)}</div></div>}
-            </div>
-            <footer className="network-device-modal-footer"><span>Last updated by AD · Dec 9, 2026</span><button type="button" className="btn btn-secondary" onClick={() => setDeviceModalOpen(false)}>Close</button></footer>
-          </section>
-        </div>
-      )}
+      {deviceModalOpen && selectedDevice ? <NetworkDeviceDetailsModal key={selectedDevice.id} device={selectedDevice} lab={{ ...lab, key: activeLab }} room={activeRoom} floor={activeFloor} initialTab={deviceModalTab} onClose={() => setDeviceModalOpen(false)} onSelectDevice={(device) => { setSelectedDevice(device); setDeviceModalTab('connections'); }} /> : null}
     </div>
   );
 }
